@@ -1624,6 +1624,75 @@ html.kakao body{-webkit-text-size-adjust:100%; text-size-adjust:100%;}
 html.kakao .stage{-webkit-touch-callout:none;}
 body{touch-action:manipulation; overscroll-behavior:none;}
 @media (prefers-reduced-motion:reduce){ .card-title{animation:none !important;} }
+
+/* ───────── 내 이름으로 바꿔 보내기 (작은 이름 시트) ─────────
+   마지막 화면에서만 열리는 한 칸짜리 시트. 이름을 적으면 ?from=이름 링크가 되어
+   받는 사람 화면의 From. 이름이 그 이름으로 바뀐다. 카톡 미리보기는 링크의
+   og:image(1200×630)가 그대로 꽉 차게 보여 준다. */
+.actions-row{flex-wrap:wrap;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;}
+.name-sheet{
+  position:absolute; left:50%; bottom:calc(var(--safe-b) + 122px);
+  transform:translate(-50%,16px); z-index:15;
+  width:min(340px, calc(100% - 28px));
+  padding:20px 18px 14px; border-radius:20px; text-align:center;
+  background:linear-gradient(180deg, rgba(10,22,34,.96) 0%, rgba(5,12,20,.97) 100%);
+  border:1px solid rgba(246,223,174,.48);
+  box-shadow:0 24px 48px -18px rgba(0,0,0,.85), 0 0 26px rgba(233,205,150,.16), inset 0 1px 0 rgba(255,244,214,.14);
+  opacity:0; visibility:hidden; pointer-events:none;
+  transition:opacity .32s ease, transform .38s cubic-bezier(.2,.8,.2,1), visibility 0s linear .38s;
+}
+.name-sheet.show{
+  opacity:1; visibility:visible; pointer-events:auto;
+  transform:translate(-50%,0);
+  transition:opacity .32s ease, transform .38s cubic-bezier(.2,.8,.2,1);
+}
+.name-sheet.shake{animation:nameShake .38s ease;}
+@keyframes nameShake{
+  0%,100%{transform:translate(-50%,0);}
+  25%{transform:translate(calc(-50% - 7px),0);}
+  55%{transform:translate(calc(-50% + 6px),0);}
+  80%{transform:translate(calc(-50% - 3px),0);}
+}
+.name-close{
+  position:absolute; top:8px; right:8px; width:34px; height:34px; border-radius:50%;
+  display:grid; place-items:center; font-size:19px; line-height:1; color:#FFE9BE;
+  background:rgba(255,255,255,.06); border:1px solid rgba(246,223,174,.28);
+}
+.name-close:active{transform:scale(.92);}
+.name-title{
+  margin:0; font-family:var(--hand); font-weight:400; font-size:23px; letter-spacing:.03em;
+  color:#FFF6E2; text-shadow:0 1px 3px rgba(0,0,0,.7), 0 0 14px rgba(255,214,142,.35);
+}
+.name-desc{margin:4px 0 14px; font-size:12.5px; line-height:1.5; color:rgba(255,243,214,.82);}
+.name-input{
+  width:100%; height:48px; padding:0 16px; border-radius:999px;
+  font:inherit; font-size:16px; font-weight:600; text-align:center; letter-spacing:.04em;
+  color:#FFFDF6; caret-color:#F6DFAE;
+  background:rgba(255,255,255,.08);
+  border:1.5px solid rgba(246,223,174,.55);
+  outline:none; user-select:text; -webkit-user-select:text;
+  -webkit-appearance:none; appearance:none;
+}
+.name-input::placeholder{color:rgba(255,243,214,.45); font-weight:400;}
+.name-input:focus{border-color:rgba(246,223,174,.95); background:rgba(255,255,255,.12); box-shadow:0 0 0 3px rgba(246,223,174,.18);}
+.name-preview{
+  margin:11px 0 13px; font-family:var(--script); font-size:16px; letter-spacing:.03em; color:#FFF3D2;
+}
+.name-preview b{
+  font-family:var(--hand); font-weight:400; font-size:1.55em; letter-spacing:.05em; color:#FFFDF6;
+  text-shadow:0 0 10px rgba(255,214,142,.45);
+}
+.name-btns{display:flex; gap:8px; justify-content:center;}
+.name-btns .btn-gold{flex:1;}
+.name-status{
+  margin:10px 0 2px; min-height:17px; font-size:12.5px; font-weight:600; color:#FFE9BE;
+  text-shadow:0 1px 3px rgba(0,0,0,.7);
+}
+@media (prefers-reduced-motion:reduce){
+  .name-sheet{transition-duration:.01s !important;}
+  .name-sheet.shake{animation:none !important;}
+}
 </style>
 <script>
 /* 카톡 인앱 브라우저 등에서 dvh가 실제 창과 어긋나는 경우를 실측값으로 바로잡아
@@ -1998,14 +2067,36 @@ body{touch-action:manipulation; overscroll-behavior:none;}
 
   <!-- ══ actions ══ -->
   <nav class="actions" id="actions" aria-label="카드 조작">
-    <p class="actions-hint">화면을 톡 누르면 폭죽이 터져요 ✦</p>
+    <p class="actions-hint">내 이름으로 바꿔 보낼 수 있어요 ✦</p>
     <div class="actions-row">
-      <button class="btn btn-slim" id="replayBtn" type="button">
+      <button class="btn btn-gold" id="nameBtn" type="button" aria-haspopup="dialog" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        내 이름으로 보내기
+      </button>
+      <button class="btn" id="replayBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4.2h4.2"/></svg>
         다시 보기
       </button>
     </div>
   </nav>
+
+  <!-- ══ 내 이름으로 바꿔 보내기: 이름 한 칸만 적으면 ?from=이름 링크로 보낸다 ══ -->
+  <div class="name-sheet" id="nameSheet" role="dialog" aria-modal="false" aria-labelledby="nameSheetTitle" aria-hidden="true">
+    <button class="name-close" id="nameCloseBtn" type="button" aria-label="닫기">×</button>
+    <p class="name-title" id="nameSheetTitle">내 이름으로 바꿔 보내기</p>
+    <p class="name-desc">이름을 적어 보내면, 받는 사람 화면에<br>그 이름으로 카드가 열려요</p>
+    <form id="nameForm" novalidate>
+      <label class="sr-only" for="nameInput">보내는 사람 이름</label>
+      <input class="name-input" id="nameInput" type="text" maxlength="12" placeholder="예) 홍길동"
+             autocomplete="name" autocapitalize="off" spellcheck="false" enterkeyhint="send">
+      <p class="name-preview">From. <b id="namePreview">내 이름</b></p>
+      <div class="name-btns">
+        <button class="btn btn-gold" id="nameSendBtn" type="submit">이 이름으로 보내기</button>
+        <button class="btn" id="nameCopyBtn" type="button">링크 복사</button>
+      </div>
+      <p class="name-status" id="nameStatus" role="status" aria-live="polite"></p>
+    </form>
+  </div>
 
   <!-- ══ permanent delicate creator credit (fixed — never altered by ?from=) ══ -->
   <div class="credit" id="credit">만든이 · 군인재</div>
@@ -2126,6 +2217,100 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     try{ document.title = '🎄 크리스마스 깜짝 선물 · From. ' + nm; }catch(e){}
   }
   syncSender();
+
+  /* ── 내 이름으로 바꿔 보내기 ──────────────────────────────────────────────
+     카톡 미리보기가 꽉 차는 공개 주소(og:url과 동일)에 ?from=이름만 붙여 보낸다.
+     링크만 보내므로 카톡 미리보기 창은 가로 이미지가 가득 차게 뜬다. */
+  var CARD_URL = 'https://guninjae.github.io/christmas-card-2026/';
+  var nameBtn = $('#nameBtn'), nameSheet = $('#nameSheet'), nameForm = $('#nameForm');
+  var nameInput = $('#nameInput'), namePreview = $('#namePreview'), nameStatus = $('#nameStatus');
+  var nameCloseBtn = $('#nameCloseBtn'), nameCopyBtn = $('#nameCopyBtn');
+
+  function buildNameUrl(name){
+    var nm = cleanSenderName(name);
+    return nm ? CARD_URL + '?from=' + encodeURIComponent(nm) : CARD_URL;
+  }
+  function setNameStatus(msg){ if(nameStatus) nameStatus.textContent = msg || ''; }
+  function inputName(){ return nameInput ? cleanSenderName(nameInput.value) : ''; }
+  function updateNamePreview(){
+    if(namePreview) namePreview.textContent = inputName() || '내 이름';
+  }
+  function isNameSheetOpen(){ return !!(nameSheet && nameSheet.classList.contains('show')); }
+  function openNameSheet(){
+    if(!nameSheet) return;
+    if(nameInput && !nameInput.value && senderName && senderName !== CARD.sender){
+      nameInput.value = senderName;
+    }
+    updateNamePreview();
+    setNameStatus('');
+    nameSheet.classList.add('show');
+    nameSheet.setAttribute('aria-hidden', 'false');
+    if(nameBtn) nameBtn.setAttribute('aria-expanded', 'true');
+    setTimeout(function(){
+      try{ nameInput.focus({ preventScroll: true }); nameInput.select(); }
+      catch(e){ try{ nameInput.focus(); }catch(e2){} }
+    }, 80);
+  }
+  function closeNameSheet(){
+    if(!nameSheet) return;
+    nameSheet.classList.remove('show');
+    nameSheet.setAttribute('aria-hidden', 'true');
+    if(nameBtn) nameBtn.setAttribute('aria-expanded', 'false');
+    if(nameInput && document.activeElement === nameInput) nameInput.blur();
+  }
+  function requireName(){
+    var nm = inputName();
+    if(nm) return nm;
+    setNameStatus('이름을 입력해 주세요 ✦');
+    if(nameSheet){
+      nameSheet.classList.remove('shake');
+      void nameSheet.offsetWidth;
+      nameSheet.classList.add('shake');
+    }
+    if(nameInput) try{ nameInput.focus({ preventScroll: true }); }catch(e){ nameInput.focus(); }
+    return '';
+  }
+  function applyName(nm){
+    senderName = nm;
+    syncSender();
+  }
+  function copyNameLink(nm){
+    var url = buildNameUrl(nm);
+    function done(){ setNameStatus('링크가 복사됐어요 — 카톡에 붙여넣어 보내세요 ✦'); }
+    function fallback(){
+      try{
+        var ta = document.createElement('textarea');
+        ta.value = url;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      }catch(e){ setNameStatus(url); }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(done, fallback);
+    }else fallback();
+  }
+  function sendWithName(){
+    var nm = requireName();
+    if(!nm) return;
+    applyName(nm);
+    var url = buildNameUrl(nm);
+    if(navigator.share){
+      /* 링크만 보낸다 — 카톡 미리보기 창이 가로 이미지로 꽉 찬다 */
+      navigator.share({ url: url }).then(function(){
+        setNameStatus('보냈어요 ✦ 받는 사람 화면에 ' + nm + ' 이름으로 열려요');
+      }, function(err){
+        if(err && err.name === 'AbortError') return; /* 사용자가 취소 */
+        copyNameLink(nm);
+      });
+    }else{
+      copyNameLink(nm);
+    }
+  }
 
   var state = 'idle';
   var lineIdx = -1;
@@ -3685,6 +3870,7 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     epilogue.classList.remove('show');
     finalSender.classList.remove('show');
     actions.classList.remove('show');
+    closeNameSheet();
     state = 'idle';
     lineIdx = -1;
     gift.classList.add('armed');
@@ -5243,11 +5429,32 @@ body{touch-action:manipulation; overscroll-behavior:none;}
   });
 
   stage.addEventListener('click', function(e){
-    if(e.target.closest('button, a')) return;
+    if(e.target.closest('button, a, input, label, .name-sheet')) return;
+    if(isNameSheetOpen()){ closeNameSheet(); return; }
     advance(e);
   });
 
   replayBtn.addEventListener('click', function(e){ e.stopPropagation(); reset(); });
+
+  /* 내 이름으로 바꿔 보내기 */
+  if(nameBtn) nameBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if(isNameSheetOpen()) closeNameSheet(); else openNameSheet();
+  });
+  if(nameCloseBtn) nameCloseBtn.addEventListener('click', function(e){ e.stopPropagation(); closeNameSheet(); });
+  if(nameSheet) nameSheet.addEventListener('click', function(e){ e.stopPropagation(); });
+  if(nameInput) nameInput.addEventListener('input', function(){ updateNamePreview(); setNameStatus(''); });
+  if(nameForm) nameForm.addEventListener('submit', function(e){ e.preventDefault(); sendWithName(); });
+  if(nameCopyBtn) nameCopyBtn.addEventListener('click', function(e){
+    e.stopPropagation();
+    var nm = requireName();
+    if(!nm) return;
+    applyName(nm);
+    copyNameLink(nm);
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && isNameSheetOpen()) closeNameSheet();
+  });
   // small test / QA hook (no UI impact) — frozen
   var api = {
     open: openCard,          // tap 1
@@ -5271,6 +5478,7 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     },
     getSender: function(){ return senderName; },
     sanitizeSender: cleanSenderName,
+    shareUrlFor: function(n){ return buildNameUrl(n); },
     isSoundPlaying: function(){ return Sound.isPlaying(); },
     getSoundInfo: function(){ return Sound.info(); },
     isFinaleActive: function(){ return Finale.isActive(); },
