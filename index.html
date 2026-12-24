@@ -10,7 +10,7 @@
 <meta name="author" content="군인재">
 <!-- 보내는 사람 이름(?from=)만 바꿀 수 있는 반-봉인 카드: 인용구·본문·아트·음악은 동결된 CARD 상수에서만
      나오며 ?msg= 등 다른 파라미터·해시는 무시합니다. 동적 텍스트는 textContent 로만 렌더(innerHTML 미사용).
-     보내는 사람 이름 입력창(이름 바꿔 보내기)은 이름 전용이며 인용구·본문은 편집할 수 없습니다. -->
+     인용구·본문은 편집할 수 없습니다. -->
 <!-- 링크 미리보기 (OG): 가로 1200×630 풀블리드 이미지 — 카톡 미리보기에서 양옆 빈 띠 없이 꽉 차게 -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
@@ -1324,79 +1324,6 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
   box-shadow:0 14px 30px -12px rgba(214,170,92,.55), inset 0 1px 0 rgba(255,255,255,.6);
 }
 
-/* ───────── toast / sheet ───────── */
-.toast{
-  position:absolute; left:50%;
-  bottom:calc(var(--safe-b) + 128px);
-  z-index:15;
-  transform:translate(-50%, 8px);
-  padding:10px 18px;
-  border-radius:999px;
-  background:rgba(8,12,30,.84);
-  border:1px solid rgba(246,223,174,.36);
-  color:#f9edd4;
-  font-size:12.5px; letter-spacing:.01em;
-  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
-  box-shadow:0 14px 30px -12px rgba(0,0,0,.75);
-  opacity:0; pointer-events:none;
-  transition:opacity .3s ease, transform .35s cubic-bezier(.2,.8,.2,1);
-  white-space:nowrap;
-}
-.toast.show{opacity:1; transform:translate(-50%,0);}
-.sheet{
-  position:absolute; inset:0; z-index:20;
-  display:grid; place-items:center;
-  padding:24px;
-  background:rgba(3,6,16,.74);
-  backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-}
-.sheet[hidden]{display:none;}
-.sheet-card{
-  width:min(320px,100%);
-  padding:20px;
-  border-radius:22px;
-  background:linear-gradient(180deg, rgba(22,28,54,.96) 0%, rgba(12,16,36,.96) 100%);
-  border:1px solid rgba(246,223,174,.28);
-  box-shadow:0 30px 70px -20px rgba(0,0,0,.8);
-  display:flex; flex-direction:column; gap:12px;
-}
-.sheet-title{margin:0; font-family:var(--serif); font-size:15px; color:#f6dfae; letter-spacing:.02em;}
-.sheet textarea,
-.sheet-text{
-  width:100%; max-height:150px; overflow:auto; resize:none;
-  padding:12px 14px; border-radius:14px;
-  border:1px solid rgba(246,223,174,.24);
-  background:rgba(250,244,232,.95);
-  color:#33271c;
-  font-family:var(--serif); font-size:13.5px; line-height:1.6;
-  white-space:pre-wrap; word-break:break-word;
-  user-select:text; -webkit-user-select:text;
-}
-.copy-holder{
-  position:fixed; left:-9999px; top:0; width:1px; height:1px;
-  overflow:hidden; margin:0; white-space:pre-wrap;
-  opacity:0; pointer-events:none;
-}
-.sheet .btn{justify-content:center; width:100%;}
-
-/* ───────── senior-friendly sender name sheet ───────── */
-.sender-card{width:min(346px,100%); padding:24px 22px 20px; gap:12px;}
-.sender-label{margin:0; font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:.02em; color:#f8e7c2;}
-.sender-help{margin:0; font-family:var(--sans); font-size:13px; line-height:1.6; color:rgba(251,245,233,.82); word-break:keep-all;}
-.sender-input{
-  width:100%; height:56px; padding:0 16px; border-radius:14px;
-  border:1.5px solid rgba(246,223,174,.58);
-  background:rgba(250,244,232,.97); color:#2b2016;
-  font-family:var(--serif); font-weight:600; font-size:21px; letter-spacing:.02em;
-  outline:none; user-select:text; -webkit-user-select:text;
-  -webkit-appearance:none; appearance:none;
-}
-.sender-input::placeholder{color:rgba(90,68,46,.45); font-weight:500;}
-.sender-input:focus{border-color:#ffe4ae; box-shadow:0 0 0 4px rgba(246,223,174,.26);}
-.sender-err{min-height:16px; margin:-4px 0 0; font-family:var(--sans); font-size:12.5px; color:#ffb9a6; letter-spacing:.01em;}
-.sender-actions{display:flex; flex-direction:column; gap:10px; margin-top:2px;}
-.btn-big{height:52px; justify-content:center; width:100%; font-size:16px; font-weight:600; border-radius:16px; gap:8px;}
-
 /* ───────── full-bleed at every size (KakaoTalk in-app window included):
    no phone frame, no margins — the atrium fills the whole window ───────── */
 @media (min-width:768px){
@@ -1503,7 +1430,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px;}
 @media (prefers-reduced-motion:reduce){ .milkyway{animation:none;} }
 /* ── lighter still: soft radial gradients need no extra blur / backdrop passes on phones ── */
 .chandelier-glow,.floor-pool,.gift-glowbox,.santa-halo,.gift-glow,.sleigh-mist,.gp-light{filter:none;}
-.gift-prompt,.sound-btn,.btn,.sheet-card{backdrop-filter:none; -webkit-backdrop-filter:none;}
+.gift-prompt,.sound-btn,.btn{backdrop-filter:none; -webkit-backdrop-filter:none;}
 .credit{font-size:11px; opacity:.94;}
 
 /* ── final polish: softer tree-topper star, calmer gift, lighter paint, short-screen fit ── */
@@ -1616,9 +1543,6 @@ html,body{height:100%;background:#050814;}
 .btn{height:max(42px, calc(44 * var(--u)));font-size:max(13px, calc(13.5 * var(--u)));}
 .actions-hint{font-size:max(14.5px, calc(16 * var(--u)));}
 .credit{right:max(14px, env(safe-area-inset-right,0px));bottom:calc(var(--safe-b) + 7px);font-size:max(10.5px, calc(11 * var(--u)));}
-.toast{bottom:calc(var(--safe-b) + 122 * var(--u));}
-.sheet{padding:max(18px, var(--safe-t)) 18px calc(18px + var(--safe-b));}
-.sheet-card{width:min(380px, 100%);}
 
 /* wide KakaoTalk PC / tablet window: the hall is a panorama, so the
    tree, gift and Santa grow into it instead of sitting small in the middle */
@@ -1676,8 +1600,7 @@ html,body{position:fixed; inset:0; width:100%; height:100%; overflow:hidden; bac
    ① 가로 화면(카톡 미리보기 1200×630 크롭·카톡 PC 창)에서는 제목을 보여 주고,
       위·아래 크롭 안전선 안으로 구도를 끌어올려 미리보기가 빈 띠 없이 꽉 차게 한다.
    ② 카톡 인앱 브라우저에서는 글자 자동 확대·길게 누르기 메뉴를 막아 카드가 흔들리지 않게 한다.
-   ③ 마지막 화면의 ‘한 번에 보내기’ 한 번으로 인사말·카드 링크를 보내고,
-      미리보기 이미지는 링크의 og:image(1200×630)가 카톡 창에 꽉 차게 보여 준다. */
+   ③ 미리보기 이미지는 링크의 og:image(1200×630)가 카톡 창에 꽉 차게 보여 준다. */
 .card-title{display:none;}
 @media (min-aspect-ratio:1/1){
   .intro{padding-top:calc(var(--safe-t) + 10dvh);}
@@ -2077,16 +2000,6 @@ body{touch-action:manipulation; overscroll-behavior:none;}
   <nav class="actions" id="actions" aria-label="카드 조작">
     <p class="actions-hint">화면을 톡 누르면 폭죽이 터져요 ✦</p>
     <div class="actions-row">
-      <button class="btn btn-gold" id="sendBtn" type="button" title="인사말·카드 링크를 한 번에 보내요">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10.2 13.8"/><path d="M21 3l-6.8 18-3.9-7.2L3 9.9 21 3z"/></svg>
-        한 번에 보내기
-      </button>
-      <button class="btn" id="renameBtn" type="button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 19.4c.9-3.3 3.6-5 7.2-5s6.3 1.7 7.2 5"/></svg>
-        이름 바꿔 보내기
-      </button>
-    </div>
-    <div class="actions-row">
       <button class="btn btn-slim" id="replayBtn" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.3-5.4"/><path d="M4.5 4.5v4.2h4.2"/></svg>
         다시 보기
@@ -2094,34 +2007,8 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     </div>
   </nav>
 
-  <!-- ══ permanent delicate creator credit (fixed — never altered by ?from= or the sender modal) ══ -->
+  <!-- ══ permanent delicate creator credit (fixed — never altered by ?from=) ══ -->
   <div class="credit" id="credit">만든이 · 군인재</div>
-
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-  <!-- ══ clipboard fallback sheet (읽기 전용 텍스트, 입력 필드 없음) ══ -->
-  <pre class="copy-holder" id="copyHolder" aria-hidden="true"></pre>
-  <div class="sheet" id="sheet" hidden>
-    <div class="sheet-card" role="dialog" aria-modal="true" aria-label="보낼 문구 복사">
-      <p class="sheet-title">보낼 문구 — 길게 눌러 복사한 뒤 카톡 등에 붙여넣으세요</p>
-      <div class="sheet-text" id="sheetText" role="textbox" aria-readonly="true" aria-label="보낼 문구" tabindex="0"></div>
-      <button class="btn" id="sheetClose" type="button">닫기</button>
-    </div>
-  </div>
-
-  <!-- ══ senior-friendly sender name sheet (only the sender name can change) ══ -->
-  <div class="sheet" id="senderSheet" hidden>
-    <div class="sheet-card sender-card" role="dialog" aria-modal="true" aria-labelledby="senderLabel">
-      <p class="sender-label" id="senderLabel">보내는 사람 이름</p>
-      <p class="sender-help">이 카드를 보내는 분의 이름을 적어 주세요. 카드에 이 이름이 표시돼요. (한글·영문·숫자, 최대 12자)</p>
-      <input class="sender-input" id="senderInput" type="text" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="예: 김철수" aria-labelledby="senderLabel">
-      <p class="sender-err" id="senderErr" aria-live="polite"></p>
-      <div class="sender-actions">
-        <button class="btn btn-gold btn-big" id="senderApply" type="button">적용하고 한 번에 보내기</button>
-        <button class="btn btn-big" id="senderCancel" type="button">취소</button>
-      </div>
-    </div>
-  </div>
 
 </main>
 
@@ -2135,12 +2022,8 @@ body{touch-action:manipulation; overscroll-behavior:none;}
   var spell = $('#spell'), spellDust = $('#spellDust'), spellHint = $('#spellHint');
   var spellLines = spell ? Array.prototype.slice.call(spell.querySelectorAll('.spell-line')) : [];
   var epilogue = $('#epilogue');
-  var actions = $('#actions'), replayBtn = $('#replayBtn'), sendBtn = $('#sendBtn'), renameBtn = $('#renameBtn');
-  var soundBtn = $('#soundBtn'), toastEl = $('#toast');
-  var sheet = $('#sheet'), sheetText = $('#sheetText'), sheetClose = $('#sheetClose');
-  var senderSheet = $('#senderSheet'), senderInput = $('#senderInput'), senderApply = $('#senderApply'),
-      senderCancel = $('#senderCancel'), senderErr = $('#senderErr');
-  var copyHolder = $('#copyHolder');
+  var actions = $('#actions'), replayBtn = $('#replayBtn');
+  var soundBtn = $('#soundBtn');
   var burst = $('#burst');
   var sleighEl = $('#sleigh'), sleighMist = $('#sleighMist'), trailCanvas = $('#trailFx');
   var sleighShadow = $('#sleighShadow'), sleighRim = $('#sleighRim');
@@ -2167,8 +2050,6 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     quoteLine2: '오늘 하루가 바로 선물입니다.',
     quoteLine3: 'Merry Christmas',
     senderPrefix: 'From.',
-    shareText: '산타가 별 하나 맡겨 뒀어요 ⭐\n톡 눌러 보세요, 선물이 나와요 🎁',
-    shareUrl: 'https://guninjae.github.io/christmas-card-2026/',  // 카톡 미리보기가 꽉 차는 주소 (og:image 1200×630)
     sleighMs: 6000,       // Tap 1: dynamic 3D sleigh charge from the upper-right distance → down-left → level at the gift box + ‘선물 열기’ (6.0 s)
     revealMs: 2050,       // Tap 2: ribbon → lid → tissue sheet → Santa rises → 3 floating engraved sentences
     spellStaggerMs: 920,  // Tap 2: sentence 1 → 2 → 3 engrave one after another, unhurried (~3.8 s gentle reveal)
@@ -2198,7 +2079,7 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     }
   })();
 
-  /* ── 보내는 사람 이름 (유일하게 바뀔 수 있는 값 — ?from= / 이름 입력) ── */
+  /* ── 보내는 사람 이름 (유일하게 바뀔 수 있는 값 — ?from=) ── */
   function cleanSenderName(raw){
     if(raw == null) return '';
     var s = String(raw);
@@ -2250,7 +2131,6 @@ body{touch-action:manipulation; overscroll-behavior:none;}
   var lineIdx = -1;
   var timers = [];
   var lineTimer = null;
-  var toastTimer = null;
 
   function later(fn, ms){ var id = setTimeout(fn, ms); timers.push(id); return id; }
   function clearTimers(){ timers.forEach(clearTimeout); timers = []; }
@@ -3805,9 +3685,6 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     epilogue.classList.remove('show');
     finalSender.classList.remove('show');
     actions.classList.remove('show');
-    hideToast();
-    sheet.hidden = true;
-    if(senderSheet) senderSheet.hidden = true;
     state = 'idle';
     lineIdx = -1;
     gift.classList.add('armed');
@@ -5331,122 +5208,6 @@ body{touch-action:manipulation; overscroll-behavior:none;}
     return { init: init, start: start, reset: reset, tapBurst: tapBurst, isActive: function(){ return active; }, info: info };
   })();
 
-  /* ─────────────────────────── toast & copy ─────────────────────────── */
-  function showToast(msg){
-    toastEl.textContent = msg;
-    toastEl.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(hideToast, 2600);
-  }
-  function hideToast(){
-    clearTimeout(toastTimer);
-    toastEl.classList.remove('show');
-  }
-
-  /* 카드 링크: 이름을 바꾼 경우 받는 분 화면에도 그 이름이 보이도록 ?from= 을 붙인다 */
-  function cardUrl(){
-    var name = senderName || CARD.sender;
-    if(name === CARD.sender) return CARD.shareUrl;
-    return CARD.shareUrl + '?from=' + encodeURIComponent(name);
-  }
-
-  function shareText(){
-    return '🎄 크리스마스 깜짝 선물\n' + CARD.quoteLine1 + ' ' + CARD.quoteLine2 +
-      '\n' + CARD.quoteLine3 + ' ✦ From. ' + (senderName || CARD.sender) +
-      '\n\n👇 카드 열기\n' + cardUrl();
-  }
-
-  // 편집 가능한 입력 요소 없이 Selection API 로 복사하는 대체 경로
-  function legacyCopy(node){
-    try{
-      var range = document.createRange();
-      range.selectNodeContents(node);
-      var sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(range);
-      var ok = document.execCommand('copy');
-      sel.removeAllRanges();
-      return ok;
-    }catch(err){ return false; }
-  }
-
-  /* ── 한 번에 보내기 ──────────────────────────────────────────────────────
-     인사말과 카드 링크를 한 번의 공유로 함께 보낸다. 사진 파일을 첨부하면
-     카톡이 사진만 받고 글·링크를 버리는 경우가 있어 파일은 붙이지 않는다.
-     대신 링크 주소의 og:image(가로 1200×630)가 카톡 미리보기 창에
-     빈 띠 없이 꽉 차게 뜬다. 링크는 url 필드와 인사말 본문(마지막 줄)에
-     모두 넣어, 어느 쪽만 받는 앱에서도 링크가 빠지지 않게 한다.
-     공유는 누른 순간 바로 호출한다(비동기 준비를 거치면 공유가 막힌다).
-     공유 시트를 못 쓰는 환경에서는 같은 한 번의 누름으로 인사말+링크를
-     복사해 둔다. */
-  function copyFallback(){
-    var text = shareText();
-    var done = function(){ showToast('인사말·링크 복사 완료 — 카톡에 붙여넣어 보내세요 ✦'); };
-    var manual = function(){
-      copyHolder.textContent = text;
-      if(legacyCopy(copyHolder)){ done(); return; }
-      sheetText.textContent = text;
-      sheet.hidden = false;
-      try{ sheetText.focus(); }catch(err){}
-      showToast('문구를 길게 눌러 복사해 주세요');
-    };
-    if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(text).then(done, manual);
-    } else {
-      manual();
-    }
-  }
-
-  function sendOnce(){
-    var text = shareText();       /* 인사말 + 카드 링크(마지막 줄) */
-    var url = cardUrl();
-    if(navigator.share){
-      var candidates = [
-        { title: '🎄 크리스마스 깜짝 선물', text: text, url: url },
-        { title: '🎄 크리스마스 깜짝 선물', text: text }
-      ];
-      for(var i = 0; i < candidates.length; i++){
-        var payload = candidates[i];
-        var ok = true;
-        try{ ok = !navigator.canShare || navigator.canShare(payload); }catch(err){ ok = false; }
-        if(!ok) continue;
-        try{
-          navigator.share(payload).catch(function(err){
-            if(err && err.name === 'AbortError') return; /* 사용자가 공유를 취소함 */
-            copyFallback();
-          });
-        }catch(err){
-          copyFallback();
-        }
-        return;
-      }
-    }
-    copyFallback();
-  }
-
-  /* ── 이름 바꿔 보내기 (senior-friendly sender sheet) ── */
-  function openSenderSheet(){
-    if(!senderSheet) return;
-    senderErr.textContent = '';
-    senderInput.value = senderName || CARD.sender;
-    senderSheet.hidden = false;
-    try{ senderInput.focus({ preventScroll: true }); senderInput.select(); }
-    catch(err){ try{ senderInput.focus(); }catch(e2){} }
-  }
-  function closeSenderSheet(){ if(senderSheet) senderSheet.hidden = true; }
-  function applySenderFromInput(){
-    var clean = cleanSenderName(senderInput.value);
-    if(!clean){
-      senderErr.textContent = '이름을 한글이나 영문, 숫자로 1자 이상 적어 주세요.';
-      try{ senderInput.focus(); }catch(err){}
-      return;
-    }
-    senderName = clean;
-    syncSender();
-    closeSenderSheet();
-    sendOnce();
-  }
-
   /* ─────────────────────────── sound toggle ─────────────────────────── */
   var soundOn = true;
   function syncSoundUI(){
@@ -5482,24 +5243,11 @@ body{touch-action:manipulation; overscroll-behavior:none;}
   });
 
   stage.addEventListener('click', function(e){
-    if(e.target.closest('button, .sheet, a, textarea, input')) return;
-    if(senderSheet && !senderSheet.hidden) return;
+    if(e.target.closest('button, a')) return;
     advance(e);
   });
 
   replayBtn.addEventListener('click', function(e){ e.stopPropagation(); reset(); });
-  sendBtn.addEventListener('click', function(e){ e.stopPropagation(); sendOnce(); });
-  renameBtn.addEventListener('click', function(e){ e.stopPropagation(); openSenderSheet(); });
-  senderApply.addEventListener('click', function(e){ e.stopPropagation(); applySenderFromInput(); });
-  senderCancel.addEventListener('click', function(e){ e.stopPropagation(); closeSenderSheet(); });
-  senderSheet.addEventListener('click', function(e){ if(e.target === senderSheet) closeSenderSheet(); });
-  senderInput.addEventListener('keydown', function(e){
-    if(e.key === 'Enter'){ e.preventDefault(); applySenderFromInput(); }
-    else if(e.key === 'Escape'){ e.preventDefault(); closeSenderSheet(); }
-  });
-  senderInput.addEventListener('input', function(){ senderErr.textContent = ''; });
-  sheetClose.addEventListener('click', function(){ sheet.hidden = true; });
-  sheet.addEventListener('click', function(e){ if(e.target === sheet) sheet.hidden = true; });
   // small test / QA hook (no UI impact) — frozen
   var api = {
     open: openCard,          // tap 1
@@ -5522,8 +5270,6 @@ body{touch-action:manipulation; overscroll-behavior:none;}
                texts: spellLines.map(function(l){ return l.querySelector('.spell-text').textContent; }) };
     },
     getSender: function(){ return senderName; },
-    getShareText: function(){ return shareText(); },
-    getCardUrl: function(){ return cardUrl(); },
     sanitizeSender: cleanSenderName,
     isSoundPlaying: function(){ return Sound.isPlaying(); },
     getSoundInfo: function(){ return Sound.info(); },
